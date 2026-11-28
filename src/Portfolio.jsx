@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import {
   ArrowUpRight, Github, Linkedin, Mail, Menu, X,
@@ -9,6 +8,10 @@ import {
   MessageSquare, ChevronRight
 } from 'lucide-react'
 
+import cert1 from "./assets/python_essentials_1.jpg";
+import cert2 from "./assets/Python_Essentials_2.jpg";
+import cert3 from "./assets/introduction_to_modern_ai.jpg";
+import cert4 from "./assets/gen_ai_prompting.png";
 import heroImg from './assets/my-image.png'
 import './design.css'
 
@@ -19,7 +22,6 @@ const navigation = [
   { name: 'Education', link: '#education', icon: GraduationCap },
   { name: 'My Projects', link: '#work', icon: Code2 },
   { name: 'Tech Stack', link: '#stack', icon: Terminal },
-  { name: 'Contact', link: '#contact', icon: Mail }
 ]
 
 const projects = [
@@ -62,6 +64,37 @@ const technologies = [
   { name: 'Python', category: 'Programming', icon: Terminal },
   { name: 'Git & GitHub', category: 'Version Control', icon: Github }
 ]
+
+const certifications = [
+  {
+    id: 1,
+    image: cert1,
+    title: "Python Essentials 1",
+    issuer: "Cisco Networking Academy · 2025",
+    description: "Foundational Python programming concepts and skills.",
+  },
+  {
+    id: 2,
+    image: cert2,
+    title: "Python Essentials 2",
+    issuer: "Cisco Networking Academy · 2025",
+    description: "Intermediate Python programming, OOP, and modules.",
+  },
+  {
+    id: 3,
+    image: cert3,
+    title: "Introduction to Modern AI",
+    issuer: "Cisco Networking Academy · 2026",
+    description: "Overview of modern artificial intelligence concepts.",
+  },
+  {
+    id: 4,
+    image: cert4,
+    title: "Generative AI Prompting",
+    issuer: "Global Reciprocal Colleges · 2026",
+    description: "Techniques for effective prompting in generative AI.",
+  }
+];
 
 function Sidebar({ menuOpen, setMenuOpen }) {
   const [theme, setTheme] = useState('dark')
@@ -106,25 +139,6 @@ function Sidebar({ menuOpen, setMenuOpen }) {
           </nav>
         </div>
 
-        <div className="sidebar-section sidebar-shortcuts">
-          <span className="sidebar-label">QUICK LINKS</span>
-
-          <a href="#work">
-            <ShoppingBag size={15} />
-            <span>My Work</span>
-          </a>
-
-          <a href="#stack">
-            <Laptop size={15} />
-            <span>Technologies</span>
-          </a>
-
-          <a href="#contact">
-            <MessageSquare size={15} />
-            <span>Let's Connect</span>
-          </a>
-        </div>
-
         <div className="sidebar-bottom">
 
           <div className="sidebar-theme">
@@ -139,7 +153,7 @@ function Sidebar({ menuOpen, setMenuOpen }) {
 
             <a href="mailto:jensonrucio032605@gmail.com">
               <Mail size={15} />
-              <span>jensonrucio032605@gmai</span>
+              <span>jensonrucio032605@gmai.com</span>
             </a>
           </div>
 
@@ -182,24 +196,26 @@ function AIContact() {
     const q = question.toLowerCase()
 
     if (q.includes('skill') || q.includes('stack')) {
-      return 'Jenson works with React, JavaScript, Tailwind CSS, Flutter, Dart, PHP, MySQL, Python, and Git.'
-    }
+      return 'Jenson works with React, HTML5, JavaScript, Tailwind CSS, PHP, MySQL, Python, and Git.'
+    } 
 
     if (q.includes('project') || q.includes('work')) {
       return 'Featured projects include Student Assistant App, Barangay Online Services, and Student Performance Analysis.'
     }
 
     if (q.includes('school') || q.includes('education')) {
-      return 'Please check the Education section for Jenson’s academic background.'
+      return 'Currently Jenson is pursuing a Bachelor of Science in Information Technology at Global Reciprocal Colleges (2023–Present). A graduate of Tinajeros National High School, Malabon City (2017–2023). Passionate about technology, programming, and continuously developing skills in software and web development.'
     }
 
     if (q.includes('contact') || q.includes('email')) {
-      return 'You can reach Jenson through the email address in the Contact section.'
+      return 'Let’s connect for work, collabs, or a quick chat: jensonrucio032605@gmail.com'
     }
 
     if (q.includes('experience')) {
       return 'Jenson is developing practical skills through academic projects and independent software development.'
     }
+
+
 
     return 'Thanks for your question! You can ask me about Jenson’s projects, skills, experience, education, or contact information.'
   }
@@ -280,6 +296,7 @@ function AIContact() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedCert, setSelectedCert] = useState(null)
 
   return (
     <div className="portfolio-layout">
@@ -344,11 +361,11 @@ function App() {
             </p>
 
             <div className="hero-socials">
-              <a href="https://github.com/" target="_blank" rel="noreferrer">
+              <a href="https://github.com/Jensonrucio">
                 github <ArrowUpRight size={12} />
               </a>
 
-              <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
+              <a href="https://www.facebook.com/jensonrucio01/">
                 facebook <ArrowUpRight size={12} />
               </a>
 
@@ -389,8 +406,6 @@ function App() {
           </div>
 
         </section>
-
-
 
         {/* ABOUT */}
         <section id="about" className="content-section">
@@ -492,7 +507,6 @@ function App() {
 
         {/* CERTIFICATIONS */}
         <section id="certifications" className="content-section">
-
           <SectionHeading
             number="03"
             label="LEARNING & GROWTH"
@@ -500,24 +514,29 @@ function App() {
           />
 
           <div className="simple-grid">
-
-            {[1, 2].map(number => (
-              <article className="minimal-card" key={number}>
+            {certifications.map((cert) => (
+              <article className="minimal-card" key={cert.id}>
                 <Award size={22} />
+                <h3>{cert.title}</h3>
+                <span>{cert.issuer}</span>
+                <p>{cert.description}</p>
 
-                <h3>Add Your Certification {number}</h3>
-
-                <span>Issuing Organization · Year</span>
-
-                <p>
-                  Add your certification name, training provider,
-                  and date earned here.
-                </p>
+                <button
+                  type="button"
+                  className="certificate-trigger"
+                  onClick={() => setSelectedCert(cert)}
+                  aria-label={`View ${cert.title} certificate`}
+                >
+                  <img
+                    src={cert.image}
+                    alt={`${cert.title} Certificate`}
+                    className="certificate-image"
+                  />
+                  <span className="cert-view-hint">Click to view certificate</span>
+                </button>
               </article>
             ))}
-
           </div>
-
         </section>
 
         {/* EDUCATION */}
@@ -530,17 +549,28 @@ function App() {
           />
 
           <div className="education-item">
-            <GraduationCap size={27} />
-
             <div>
-              <span>CURRENT EDUCATION</span>
+              <span>COLLEGE EDUCATION</span>
               <h3>Global Reciprocal Colleges</h3>
               <p>Bachelor of Science in Information Technology</p>
-              <small>Caloocan, Philippines · 2020 - present</small>
+              <small>Caloocan, Philippines</small>
             </div>
+            <span className="education-status">2023 - PRESENT</span>
 
-            <span className="education-status">PRESENT</span>
           </div>
+
+          <div className="education-item">
+            <div>
+              <span>SENIOR HIGH SCHOOL</span>
+              <h3>Tinajeros National High School</h3>
+              <p>Technical-Vocational-Livelihood (TVL)</p>
+              <small>Caloocan, Philippines</small>
+            </div>
+            <span className="education-status">2017 - 2023</span>
+
+          </div>
+
+
 
         </section>
 
@@ -620,42 +650,8 @@ function App() {
 
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="content-section contact-section">
 
-          <SectionHeading
-            number="07"
-            label="GET IN TOUCH"
-            title="Let's connect."
-          />
 
-          <div className="contact-box">
-
-            <div>
-              <span className="hero-overline">HAVE A PROJECT IN MIND?</span>
-
-              <h2>
-                Let's build something
-                <span> meaningful.</span>
-              </h2>
-
-              <p>
-                I'm always interested in learning, collaborating,
-                and connecting with people who enjoy creating
-                useful things with technology.
-              </p>
-            </div>
-
-            <a
-              href="mailto:your.email@example.com"
-              className="contact-button"
-            >
-              Send an Email <ArrowUpRight size={17} />
-            </a>
-
-          </div>
-
-        </section>
 
         {/* FOOTER */}
         <footer className="main-footer">
@@ -665,6 +661,33 @@ function App() {
         </footer>
 
       </main>
+
+      {selectedCert && (
+        <div
+          className="cert-modal-backdrop"
+          onClick={() => setSelectedCert(null)}
+        >
+          <div
+            className="cert-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="cert-modal-close"
+              onClick={() => setSelectedCert(null)}
+              aria-label="Close certificate preview"
+            >
+              ✕
+            </button>
+            <img
+              src={selectedCert.image}
+              alt={`${selectedCert.title} Certificate`}
+              className="cert-modal-image"
+            />
+            <p>{selectedCert.title}</p>
+          </div>
+        </div>
+      )}
 
       <AIContact />
 
