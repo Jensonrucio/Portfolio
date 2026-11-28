@@ -149,7 +149,7 @@ function Sidebar({ menuOpen, setMenuOpen }) {
           </div>
 
           <div className="sidebar-contact">
-            <p>For work, collaborations & everything else, reach me at</p>
+            <p>Open to opportunities. Contact me at:</p>
 
             <a href="mailto:jensonrucio032605@gmail.com">
               <Mail size={15} />
@@ -197,7 +197,7 @@ function AIContact() {
 
     if (q.includes('skill') || q.includes('stack')) {
       return 'Jenson works with React, HTML5, JavaScript, Tailwind CSS, PHP, MySQL, Python, and Git.'
-    } 
+    }
 
     if (q.includes('project') || q.includes('work')) {
       return 'Featured projects include Student Assistant App, Barangay Online Services, and Student Performance Analysis.'
@@ -211,7 +211,7 @@ function AIContact() {
       return 'Let’s connect for work, collabs, or a quick chat: jensonrucio032605@gmail.com'
     }
 
-    if (q.includes('experience')) {
+    if (q.includes('experience') || q.includes('background')) {
       return 'Jenson is developing practical skills through academic projects and independent software development.'
     }
 
@@ -553,7 +553,7 @@ function App() {
               <span>COLLEGE EDUCATION</span>
               <h3>Global Reciprocal Colleges</h3>
               <p>Bachelor of Science in Information Technology</p>
-              <small>Caloocan, Philippines</small>
+              <small>GRC Building, 454, 1400 Rizal Avenue Ext, Grace Park East, Caloocan, Metro Manila, Philippines</small>
             </div>
             <span className="education-status">2023 - PRESENT</span>
 
@@ -564,7 +564,7 @@ function App() {
               <span>SENIOR HIGH SCHOOL</span>
               <h3>Tinajeros National High School</h3>
               <p>Technical-Vocational-Livelihood (TVL)</p>
-              <small>Caloocan, Philippines</small>
+              <small> B. Rivera St, Malabon, Metro Manila, Philippines</small>
             </div>
             <span className="education-status">2017 - 2023</span>
 
