@@ -172,18 +172,38 @@ const projects = [
   },
 ]
 
-const technologies = [
-  { name: 'HTML & CSS', category: 'Web Development', icon: Globe },
-  { name: 'JavaScript', category: 'Programming', icon: Code2 },
-  { name: 'React', category: 'Frontend', icon: Code2 },
-  { name: 'Tailwind CSS', category: 'Styling', icon: Terminal },
-  { name: 'Flutter & Dart', category: 'Mobile Development', icon: Smartphone },
-  { name: 'PHP & MySQL', category: 'Backend & Database', icon: Database },
-  { name: 'Python', category: 'Programming', icon: Terminal },
-  { name: 'Git & GitHub', category: 'Version Control', icon: Github },
-  { name: 'Figma', category: 'Design', icon: FigmaIcon },
-  { name: 'Canva', category: 'Design', icon: CanvaIcon },
-  { name: 'Adobe Photoshop', category: 'Design', icon: PhotoshopIcon },
+const techStackCategories = [
+  {
+    category: 'Web & Frontend',
+    items: [
+      { name: 'HTML & CSS', role: 'Markup & Styling', icon: Globe },
+      { name: 'JavaScript', role: 'Web Interactivity', icon: Code2 },
+      { name: 'React', role: 'Frontend Library', icon: Code2 },
+      { name: 'Tailwind CSS', role: 'Utility Styling', icon: Terminal },
+    ],
+  },
+  {
+    category: 'Mobile & Backend',
+    items: [
+      { name: 'Flutter & Dart', role: 'Cross-Platform Mobile', icon: Smartphone },
+      { name: 'PHP & MySQL', role: 'Backend & Database', icon: Database },
+      { name: 'Python', role: 'Programming & Scripting', icon: Terminal },
+    ],
+  },
+  {
+    category: 'Version Control',
+    items: [
+      { name: 'Git & GitHub', role: 'Source Control & Hosting', icon: Github },
+    ],
+  },
+  {
+    category: 'Design & UI/UX',
+    items: [
+      { name: 'Figma', role: 'UI/UX & Prototyping', icon: FigmaIcon },
+      { name: 'Canva', role: 'Visual Graphics', icon: CanvaIcon },
+      { name: 'Adobe Photoshop', role: 'Image Editing', icon: PhotoshopIcon },
+    ],
+  },
 ]
 
 const certifications = [
@@ -785,17 +805,25 @@ function App() {
             title="My tech stack."
           />
 
-          <div className="stack-grid">
-            {technologies.map(({ name, category, icon: Icon }) => (
-              <div className="stack-item" key={name}>
-                <Icon size={21} />
+          <div className="stack-categories">
+            {techStackCategories.map(({ category, items }) => (
+              <div className="stack-category-group" key={category}>
+                <h3 className="stack-category-title">{category}</h3>
 
-                <div>
-                  <h3>{name}</h3>
-                  <span>{category}</span>
+                <div className="stack-grid">
+                  {items.map(({ name, role, icon: Icon }) => (
+                    <div className="stack-item" key={name}>
+                      <Icon size={21} />
+
+                      <div>
+                        <h4>{name}</h4>
+                        <span>{role}</span>
+                      </div>
+
+                      <ArrowUpRight size={15} className="stack-arrow" />
+                    </div>
+                  ))}
                 </div>
-
-                <ArrowUpRight size={15} className="stack-arrow" />
               </div>
             ))}
           </div>
