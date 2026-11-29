@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import {
-  ArrowUpRight, Github, Linkedin, Mail, Menu, X,
-  Code2, ExternalLink, MessageCircle, Send, Sparkles,
+  ArrowUpRight, Github, Mail, Menu, X,
+  Code2, MessageCircle, Send, Sparkles,
   GraduationCap, Award, Terminal, Database,
   Smartphone, Globe, BriefcaseBusiness, Monitor,
-  Sun, Moon, Users, ShoppingBag, BookOpen, Laptop,
-  MessageSquare, ChevronRight
+  Sun, Moon, Users, ChevronRight
 } from 'lucide-react'
 
-import cert1 from "./assets/python_essentials_1.jpg";
-import cert2 from "./assets/Python_Essentials_2.jpg";
-import cert3 from "./assets/introduction_to_modern_ai.jpg";
-import cert4 from "./assets/gen_ai_prompting.png";
+import studyBuddyImg from "./assets/project/study_buddy.jpg"
+import cert1 from "./assets/python_essentials_1.jpg"
+import cert2 from "./assets/Python_Essentials_2.jpg"
+import cert3 from "./assets/introduction_to_modern_ai.jpg"
+import cert4 from "./assets/gen_ai_prompting.png"
 import heroImg from './assets/my-image.png'
+import cartoonImg from './assets/my-cartoon-pic.png'
 import './design.css'
 
 const navigation = [
@@ -27,12 +28,13 @@ const navigation = [
 const projects = [
   {
     number: '01',
-    title: 'Student Assistant App',
-    category: 'Mobile Application',
+    title: 'Study Buddy',
+    category: 'Mobile & Web (Flutter)',
     description:
-      'A student-focused application designed to make learning resources and academic tasks easier to access.',
+      'A student-focused study companion app built with Flutter and Dart to help students sign in and track their study journey.',
     tech: ['Flutter', 'Dart', 'UI/UX'],
-    link: 'https://github.com/'
+    image: studyBuddyImg,
+    link: 'https://tasisstant.vercel.app'
   },
   {
     number: '02',
@@ -94,7 +96,7 @@ const certifications = [
     issuer: "Global Reciprocal Colleges · 2026",
     description: "Techniques for effective prompting in generative AI.",
   }
-];
+]
 
 function Sidebar({ menuOpen, setMenuOpen }) {
   const [theme, setTheme] = useState('dark')
@@ -108,6 +110,7 @@ function Sidebar({ menuOpen, setMenuOpen }) {
   return (
     <>
       <button
+        type="button"
         className="mobile-menu-button"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="Toggle menu"
@@ -116,7 +119,6 @@ function Sidebar({ menuOpen, setMenuOpen }) {
       </button>
 
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
-
         <a href="#home" className="sidebar-logo">
           Jenson Rucio<span>.</span>
         </a>
@@ -140,9 +142,8 @@ function Sidebar({ menuOpen, setMenuOpen }) {
         </div>
 
         <div className="sidebar-bottom">
-
           <div className="sidebar-theme">
-            <button onClick={changeTheme} aria-label="Toggle theme">
+            <button type="button" onClick={changeTheme} aria-label="Toggle theme">
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <span>{theme === 'dark' ? 'Dark appearance' : 'Light appearance'}</span>
@@ -153,7 +154,7 @@ function Sidebar({ menuOpen, setMenuOpen }) {
 
             <a href="mailto:jensonrucio032605@gmail.com">
               <Mail size={15} />
-              <span>jensonrucio032605@gmai.com</span>
+              <span>jensonrucio032605@gmail.com</span>
             </a>
           </div>
 
@@ -161,7 +162,6 @@ function Sidebar({ menuOpen, setMenuOpen }) {
             <span>© {new Date().getFullYear()} Jenson Rucio</span>
             <span>Built with React</span>
           </div>
-
         </div>
       </aside>
     </>
@@ -200,7 +200,7 @@ function AIContact() {
     }
 
     if (q.includes('project') || q.includes('work')) {
-      return 'Featured projects include Student Assistant App, Barangay Online Services, and Student Performance Analysis.'
+      return 'Featured projects include Study Buddy, Barangay Online Services, and Student Performance Analysis.'
     }
 
     if (q.includes('school') || q.includes('education')) {
@@ -214,8 +214,6 @@ function AIContact() {
     if (q.includes('experience') || q.includes('background')) {
       return 'Jenson is developing practical skills through academic projects and independent software development.'
     }
-
-
 
     return 'Thanks for your question! You can ask me about Jenson’s projects, skills, experience, education, or contact information.'
   }
@@ -239,6 +237,7 @@ function AIContact() {
   return (
     <>
       <button
+        type="button"
         className="ai-toggle"
         onClick={() => setOpen(!open)}
         aria-label="Open AI assistant"
@@ -249,7 +248,6 @@ function AIContact() {
 
       {open && (
         <div className="chat-window">
-
           <div className="chat-header">
             <div className="chat-avatar">
               <Sparkles size={18} />
@@ -260,7 +258,7 @@ function AIContact() {
               <span>Here to help you</span>
             </div>
 
-            <button onClick={() => setOpen(false)}>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close chat">
               <X size={18} />
             </button>
           </div>
@@ -287,7 +285,6 @@ function AIContact() {
               <Send size={17} />
             </button>
           </form>
-
         </div>
       )}
     </>
@@ -298,32 +295,52 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedCert, setSelectedCert] = useState(null)
 
+  const handleAvatarMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    e.currentTarget.style.setProperty('--mx', `${x}%`)
+    e.currentTarget.style.setProperty('--my', `${y}%`)
+    e.currentTarget.style.setProperty('--mask-size', '78px')
+  }
+
+  const handleAvatarLeave = (e) => {
+    e.currentTarget.style.setProperty('--mask-size', '0px')
+  }
+
   return (
     <div className="portfolio-layout">
-
       <Sidebar
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
       />
 
       <main className="main-content">
-
         {/* HERO */}
         <section id="home" className="hero-section">
-
           <div className="hero-image-container">
             <div className="image-grid"></div>
 
-            <img
-              src={heroImg}
-              alt="Jenson Rucio"
-              className="hero-profile-image"
-            />
-
+            <div
+              className="avatar-swap-wrapper"
+              tabIndex={0}
+              onMouseMove={handleAvatarMove}
+              onMouseLeave={handleAvatarLeave}
+            >
+              <img
+                src={heroImg}
+                alt="Jenson Rucio"
+                className="hero-profile-image avatar-real"
+              />
+              <img
+                src={cartoonImg}
+                alt="Jenson Rucio Cartoon"
+                className="hero-profile-image avatar-cartoon"
+              />
+            </div>
           </div>
 
           <div className="hero-information">
-
             <span className="hero-overline">
               PORTFOLIO / 2026
             </span>
@@ -361,26 +378,23 @@ function App() {
             </p>
 
             <div className="hero-socials">
-              <a href="https://github.com/Jensonrucio">
+              <a href="https://github.com/Jensonrucio" target="_blank" rel="noreferrer">
                 github <ArrowUpRight size={12} />
               </a>
 
-              <a href="https://www.facebook.com/jensonrucio01/">
+              <a href="https://www.facebook.com/jensonrucio01/" target="_blank" rel="noreferrer">
                 facebook <ArrowUpRight size={12} />
               </a>
 
-              <a href="https://mail.google.com/mail/u/0/#inbox">
+              <a href="mailto:jensonrucio032605@gmail.com">
                 email <ArrowUpRight size={12} />
               </a>
             </div>
-
           </div>
-
         </section>
 
         {/* PROFILE INFORMATION */}
         <section className="info-strip">
-
           <div className="info-item">
             <Code2 size={20} />
             <div>
@@ -404,12 +418,10 @@ function App() {
               <span>EXPLORING</span>
             </div>
           </div>
-
         </section>
 
         {/* ABOUT */}
         <section id="about" className="content-section">
-
           <SectionHeading
             number="01"
             label="INTRODUCTION"
@@ -458,12 +470,10 @@ function App() {
               </div>
             </div>
           </div>
-
         </section>
 
         {/* EXPERIENCE */}
         <section id="experience" className="content-section">
-
           <SectionHeading
             number="02"
             label="MY JOURNEY"
@@ -471,7 +481,6 @@ function App() {
           />
 
           <div className="experience-list">
-
             <article className="experience-item">
               <span className="experience-date">PRESENT</span>
 
@@ -500,9 +509,7 @@ function App() {
                 </p>
               </div>
             </article>
-
           </div>
-
         </section>
 
         {/* CERTIFICATIONS */}
@@ -541,7 +548,6 @@ function App() {
 
         {/* EDUCATION */}
         <section id="education" className="content-section">
-
           <SectionHeading
             number="04"
             label="ACADEMIC BACKGROUND"
@@ -556,7 +562,6 @@ function App() {
               <small>GRC Building, 454, 1400 Rizal Avenue Ext, Grace Park East, Caloocan, Metro Manila, Philippines</small>
             </div>
             <span className="education-status">2023 - PRESENT</span>
-
           </div>
 
           <div className="education-item">
@@ -564,19 +569,14 @@ function App() {
               <span>SENIOR HIGH SCHOOL</span>
               <h3>Tinajeros National High School</h3>
               <p>Technical-Vocational-Livelihood (TVL)</p>
-              <small> B. Rivera St, Malabon, Metro Manila, Philippines</small>
+              <small>B. Rivera St, Malabon, Metro Manila, Philippines</small>
             </div>
             <span className="education-status">2017 - 2023</span>
-
           </div>
-
-
-
         </section>
 
         {/* PROJECTS */}
         <section id="work" className="content-section">
-
           <SectionHeading
             number="05"
             label="SELECTED PROJECTS"
@@ -584,10 +584,8 @@ function App() {
           />
 
           <div className="projects-grid">
-
             {projects.map(project => (
               <article className="project-card" key={project.number}>
-
                 <div className="project-card-top">
                   <span>{project.number} / PROJECT</span>
 
@@ -600,6 +598,18 @@ function App() {
                     <ArrowUpRight size={19} />
                   </a>
                 </div>
+
+                {project.image && (
+                  <div className="project-showcase-box">
+                    <div className="project-device-frame">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} Flutter app preview`}
+                        className="project-device-screen"
+                      />
+                    </div>
+                  </div>
+                )}
 
                 <span className="project-category">
                   {project.category}
@@ -614,17 +624,13 @@ function App() {
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
-
               </article>
             ))}
-
           </div>
-
         </section>
 
         {/* TECH STACK */}
         <section id="stack" className="content-section">
-
           <SectionHeading
             number="06"
             label="TOOLS OF THE TRADE"
@@ -632,7 +638,6 @@ function App() {
           />
 
           <div className="stack-grid">
-
             {technologies.map(({ name, category, icon: Icon }) => (
               <div className="stack-item" key={name}>
                 <Icon size={21} />
@@ -645,13 +650,8 @@ function App() {
                 <ArrowUpRight size={15} className="stack-arrow" />
               </div>
             ))}
-
           </div>
-
         </section>
-
-
-
 
         {/* FOOTER */}
         <footer className="main-footer">
@@ -659,7 +659,6 @@ function App() {
           <span>DESIGNED & BUILT WITH REACT</span>
           <a href="#home">BACK TO TOP ↑</a>
         </footer>
-
       </main>
 
       {selectedCert && (
@@ -690,7 +689,6 @@ function App() {
       )}
 
       <AIContact />
-
     </div>
   )
 }
