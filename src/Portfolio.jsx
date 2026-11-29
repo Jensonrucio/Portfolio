@@ -34,7 +34,7 @@ const projects = [
       'A student-focused study companion app built with Flutter and Dart to help students sign in and track their study journey.',
     tech: ['Flutter', 'Dart', 'UI/UX'],
     image: studyBuddyImg,
-    link: 'https://tasisstant.vercel.app'
+    link: 'https://github.com/Jensonrucio/flutter_project_student_asisstant.git'
   },
   {
     number: '02',
@@ -45,15 +45,6 @@ const projects = [
     tech: ['React', 'Tailwind CSS', 'PHP', 'MySQL'],
     link: 'https://github.com/'
   },
-  {
-    number: '03',
-    title: 'Student Performance Analysis',
-    category: 'Machine Learning',
-    description:
-      'A machine learning project that explores student performance using supervised and unsupervised learning.',
-    tech: ['Python', 'Pandas', 'Scikit-learn'],
-    link: 'https://github.com/'
-  }
 ]
 
 const technologies = [
