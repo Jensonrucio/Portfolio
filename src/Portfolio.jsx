@@ -1,20 +1,144 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
-  ArrowUpRight, Github, Mail, Menu, X,
-  Code2, MessageCircle, Send, Sparkles,
-  GraduationCap, Award, Terminal, Database,
-  Smartphone, Globe, BriefcaseBusiness, Monitor,
-  Sun, Moon, Users, ChevronRight
+  ArrowUpRight,
+  Award,
+  BriefcaseBusiness,
+  ChevronRight,
+  Code2,
+  Database,
+  Github,
+  Globe,
+  GraduationCap,
+  Mail,
+  Menu,
+  MessageCircle,
+  Monitor,
+  Moon,
+  Send,
+  Smartphone,
+  Sparkles,
+  Sun,
+  Terminal,
+  Users,
+  X,
 } from 'lucide-react'
 
-import studyBuddyImg from "./assets/project/study_buddy.jpg"
-import cert1 from "./assets/python_essentials_1.jpg"
-import cert2 from "./assets/Python_Essentials_2.jpg"
-import cert3 from "./assets/introduction_to_modern_ai.jpg"
-import cert4 from "./assets/gen_ai_prompting.png"
+import studyBuddyImg from './assets/project/study_buddy.jpg'
+import cert1 from './assets/python_essentials_1.jpg'
+import cert2 from './assets/Python_Essentials_2.jpg'
+import cert3 from './assets/introduction_to_modern_ai.jpg'
+import cert4 from './assets/gen_ai_prompting.png'
 import heroImg from './assets/my-image.png'
 import cartoonImg from './assets/my-cartoon-pic.png'
 import './design.css'
+
+/* ==========================================================================
+   DESIGN BRAND ICONS (FIGMA, CANVA, ADOBE PHOTOSHOP)
+   ========================================================================== */
+
+function FigmaIcon({ size = 21, className = '', ...props }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M8.5 2.5h3.5v7H8.5a3.5 3.5 0 0 1 0-7Z"
+        fill="#F24E1E"
+      />
+      <path
+        d="M12 2.5h3.5a3.5 3.5 0 1 1 0 7H12v-7Z"
+        fill="#FF7262"
+      />
+      <path
+        d="M15.5 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
+        fill="#1ABCFE"
+      />
+      <path
+        d="M8.5 9.5H12v7H8.5a3.5 3.5 0 0 1 0-7Z"
+        fill="#A259FF"
+      />
+      <path
+        d="M8.5 16.5H12v2.25a3.25 3.25 0 1 1-6.5 0 3 3 0 0 1 3-2.25Z"
+        fill="#0ACF83"
+      />
+    </svg>
+  )
+}
+
+function CanvaIcon({ size = 21, className = '', ...props }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <defs>
+        <linearGradient id="canvaGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#00C4CC" />
+          <stop offset="55%" stopColor="#5A32FA" />
+          <stop offset="100%" stopColor="#7D2AE8" />
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="10" fill="url(#canvaGrad)" />
+      <path
+        d="M15.7 14.4c-.7.9-1.8 1.5-3.1 1.5-2.2 0-3.8-1.7-3.8-3.9s1.6-3.9 3.8-3.9c1.2 0 2.3.5 3 1.4"
+        stroke="#FFFFFF"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function PhotoshopIcon({ size = 21, className = '', ...props }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36" />
+      <rect
+        x="2.5"
+        y="2.5"
+        width="19"
+        height="19"
+        rx="4.5"
+        stroke="#31A8FF"
+        strokeWidth="1.4"
+      />
+      <text
+        x="12"
+        y="15.2"
+        textAnchor="middle"
+        fill="#31A8FF"
+        fontSize="9.5"
+        fontWeight="700"
+        fontFamily="system-ui, -apple-system, sans-serif"
+      >
+        Ps
+      </text>
+    </svg>
+  )
+}
+
+/* ==========================================================================
+   PORTFOLIO DATA
+   ========================================================================== */
 
 const navigation = [
   { name: 'About', link: '#about', icon: Users },
@@ -34,7 +158,7 @@ const projects = [
       'A student-focused study companion app built with Flutter and Dart to help students sign in and track their study journey.',
     tech: ['Flutter', 'Dart', 'UI/UX'],
     image: studyBuddyImg,
-    link: 'https://github.com/Jensonrucio/flutter_project_student_asisstant.git'
+    link: 'https://github.com/Jensonrucio/flutter_project_student_asisstant.git',
   },
   {
     number: '02',
@@ -43,7 +167,8 @@ const projects = [
     description:
       'An online application portal where residents can conveniently request barangay documents.',
     tech: ['React', 'Tailwind CSS', 'PHP', 'MySQL'],
-    link: 'https://github.com/'
+    image: null,
+    link: 'https://github.com/',
   },
 ]
 
@@ -55,47 +180,56 @@ const technologies = [
   { name: 'Flutter & Dart', category: 'Mobile Development', icon: Smartphone },
   { name: 'PHP & MySQL', category: 'Backend & Database', icon: Database },
   { name: 'Python', category: 'Programming', icon: Terminal },
-  { name: 'Git & GitHub', category: 'Version Control', icon: Github }
+  { name: 'Git & GitHub', category: 'Version Control', icon: Github },
+  { name: 'Figma', category: 'Design', icon: FigmaIcon },
+  { name: 'Canva', category: 'Design', icon: CanvaIcon },
+  { name: 'Adobe Photoshop', category: 'Design', icon: PhotoshopIcon },
 ]
 
 const certifications = [
   {
     id: 1,
     image: cert1,
-    title: "Python Essentials 1",
-    issuer: "Cisco Networking Academy · 2025",
-    description: "Foundational Python programming concepts and skills.",
+    title: 'Python Essentials 1',
+    issuer: 'Cisco Networking Academy · 2025',
+    description: 'Foundational Python programming concepts and skills.',
   },
   {
     id: 2,
     image: cert2,
-    title: "Python Essentials 2",
-    issuer: "Cisco Networking Academy · 2025",
-    description: "Intermediate Python programming, OOP, and modules.",
+    title: 'Python Essentials 2',
+    issuer: 'Cisco Networking Academy · 2025',
+    description: 'Intermediate Python programming, OOP, and modules.',
   },
   {
     id: 3,
     image: cert3,
-    title: "Introduction to Modern AI",
-    issuer: "Cisco Networking Academy · 2026",
-    description: "Overview of modern artificial intelligence concepts.",
+    title: 'Introduction to Modern AI',
+    issuer: 'Cisco Networking Academy · 2026',
+    description: 'Overview of modern artificial intelligence concepts.',
   },
   {
     id: 4,
     image: cert4,
-    title: "Generative AI Prompting",
-    issuer: "Global Reciprocal Colleges · 2026",
-    description: "Techniques for effective prompting in generative AI.",
-  }
+    title: 'Generative AI Prompting',
+    issuer: 'Global Reciprocal Colleges · 2026',
+    description: 'Techniques for effective prompting in generative AI.',
+  },
 ]
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
 
 function Sidebar({ menuOpen, setMenuOpen }) {
   const [theme, setTheme] = useState('dark')
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
   const changeTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(nextTheme)
-    document.documentElement.dataset.theme = nextTheme
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
   return (
@@ -175,23 +309,29 @@ function SectionHeading({ number, label, title }) {
 function AIContact() {
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState('')
-
   const [messages, setMessages] = useState([
     {
       sender: 'ai',
-      text: "Hi! I'm Jenson's portfolio assistant. Ask me about projects, skills, education, or contact information."
-    }
+      text: "Hi! I'm Jenson's portfolio assistant. Ask me about projects, skills, education, or contact information.",
+    },
   ])
+  const endRef = useRef(null)
+
+  useEffect(() => {
+    if (open) {
+      endRef.current?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [messages, open])
 
   const getResponse = (question) => {
     const q = question.toLowerCase()
 
     if (q.includes('skill') || q.includes('stack')) {
-      return 'Jenson works with React, HTML5, JavaScript, Tailwind CSS, PHP, MySQL, Python, and Git.'
+      return 'Jenson works with React, HTML5, JavaScript, Tailwind CSS, Flutter, Dart, PHP, MySQL, Python, Git, Figma, Canva, and Adobe Photoshop.'
     }
 
     if (q.includes('project') || q.includes('work')) {
-      return 'Featured projects include Study Buddy, Barangay Online Services, and Student Performance Analysis.'
+      return 'Featured projects include Study Buddy and Barangay Online Services.'
     }
 
     if (q.includes('school') || q.includes('education')) {
@@ -216,10 +356,10 @@ function AIContact() {
 
     const question = message.trim()
 
-    setMessages(prev => [
+    setMessages((prev) => [
       ...prev,
       { sender: 'user', text: question },
-      { sender: 'ai', text: getResponse(question) }
+      { sender: 'ai', text: getResponse(question) },
     ])
 
     setMessage('')
@@ -263,12 +403,13 @@ function AIContact() {
                 {item.text}
               </div>
             ))}
+            <div ref={endRef} />
           </div>
 
           <form className="chat-input" onSubmit={sendMessage}>
             <input
               value={message}
-              onChange={e => setMessage(e.target.value)}
+              onChange={(e) => setMessage(e.target.value)}
               placeholder="Ask something..."
             />
 
@@ -282,9 +423,24 @@ function AIContact() {
   )
 }
 
+/* ==========================================================================
+   MAIN APP
+   ========================================================================== */
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedCert, setSelectedCert] = useState(null)
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedCert(null)
+        setMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   const handleAvatarMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -317,6 +473,7 @@ function App() {
               tabIndex={0}
               onMouseMove={handleAvatarMove}
               onMouseLeave={handleAvatarLeave}
+              onBlur={handleAvatarLeave}
             >
               <img
                 src={heroImg}
@@ -369,11 +526,11 @@ function App() {
             </p>
 
             <div className="hero-socials">
-              <a href="https://github.com/Jensonrucio" target="_blank" rel="noreferrer">
+              <a href="https://github.com/Jensonrucio" target="_blank" rel="noopener noreferrer">
                 github <ArrowUpRight size={12} />
               </a>
 
-              <a href="https://www.facebook.com/jensonrucio01/" target="_blank" rel="noreferrer">
+              <a href="https://www.facebook.com/jensonrucio01/" target="_blank" rel="noopener noreferrer">
                 facebook <ArrowUpRight size={12} />
               </a>
 
@@ -575,7 +732,7 @@ function App() {
           />
 
           <div className="projects-grid">
-            {projects.map(project => (
+            {projects.map((project) => (
               <article className="project-card" key={project.number}>
                 <div className="project-card-top">
                   <span>{project.number} / PROJECT</span>
@@ -583,7 +740,7 @@ function App() {
                   <a
                     href={project.link}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={`View ${project.title}`}
                   >
                     <ArrowUpRight size={19} />
@@ -595,7 +752,7 @@ function App() {
                     <div className="project-device-frame">
                       <img
                         src={project.image}
-                        alt={`${project.title} Flutter app preview`}
+                        alt={`${project.title} project preview`}
                         className="project-device-screen"
                       />
                     </div>
@@ -611,7 +768,7 @@ function App() {
                 <p>{project.description}</p>
 
                 <div className="project-tags">
-                  {project.tech.map(tech => (
+                  {project.tech.map((tech) => (
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
