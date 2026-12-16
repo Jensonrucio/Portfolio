@@ -23,7 +23,8 @@ import {
   X,
 } from 'lucide-react'
 
-import studyBuddyImg from './assets/project/study_buddy.jpg'
+import userManualIMG from './assets/project/User_Manual.png'
+import studyBuddyImg from './assets/project/student-assistant.png'
 import cert1 from './assets/python_essentials_1.jpg'
 import cert2 from './assets/Python_Essentials_2.jpg'
 import cert3 from './assets/introduction_to_modern_ai.jpg'
@@ -47,26 +48,11 @@ function FigmaIcon({ size = 21, className = '', ...props }) {
       aria-hidden="true"
       {...props}
     >
-      <path
-        d="M8.5 2.5h3.5v7H8.5a3.5 3.5 0 0 1 0-7Z"
-        fill="#F24E1E"
-      />
-      <path
-        d="M12 2.5h3.5a3.5 3.5 0 1 1 0 7H12v-7Z"
-        fill="#FF7262"
-      />
-      <path
-        d="M15.5 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
-        fill="#1ABCFE"
-      />
-      <path
-        d="M8.5 9.5H12v7H8.5a3.5 3.5 0 0 1 0-7Z"
-        fill="#A259FF"
-      />
-      <path
-        d="M8.5 16.5H12v2.25a3.25 3.25 0 1 1-6.5 0 3 3 0 0 1 3-2.25Z"
-        fill="#0ACF83"
-      />
+      <path d="M8.5 2.5h3.5v7H8.5a3.5 3.5 0 0 1 0-7Z" fill="#F24E1E" />
+      <path d="M12 2.5h3.5a3.5 3.5 0 1 1 0 7H12v-7Z" fill="#FF7262" />
+      <path d="M15.5 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z" fill="#1ABCFE" />
+      <path d="M8.5 9.5H12v7H8.5a3.5 3.5 0 0 1 0-7Z" fill="#A259FF" />
+      <path d="M8.5 16.5H12v2.25a3.25 3.25 0 1 1-6.5 0 3 3 0 0 1 3-2.25Z" fill="#0ACF83" />
     </svg>
   )
 }
@@ -151,24 +137,40 @@ const navigation = [
 
 const projects = [
   {
+    id: 'study-buddy',
     number: '01',
     title: 'Study Buddy',
     category: 'Mobile & Web (Flutter)',
+    badge: 'STUDENT COMPANION',
     description:
-      'A student-focused study companion app built with Flutter and Dart to help students sign in and track their study journey.',
+      'A student-focused study companion app built with Flutter and Dart that helps students track their study journey and uses AI to auto-generate quizzes directly from their notes.',
     tech: ['Flutter', 'Dart', 'UI/UX'],
     image: studyBuddyImg,
     link: 'https://github.com/Jensonrucio/flutter_project_student_asisstant.git',
   },
   {
+    id: 'barangay-online-services',
     number: '02',
     title: 'Barangay Online Services',
     category: 'Web Application',
+    badge: 'COMMUNITY PORTAL',
     description:
       'An online application portal where residents can conveniently request barangay documents.',
     tech: ['React', 'Tailwind CSS', 'PHP', 'MySQL'],
     image: null,
     link: 'https://github.com/',
+  },
+  {
+    id: 'wcc-user-manual',
+    number: '03',
+    title: 'WCC - User Manual',
+    category: 'Equipment Borrowing and Tracking Return System — User Manual',
+    badge: 'SYSARCH DOCUMENTATION',
+    description:
+      'Minimalist user manual cover design for the Equipment Borrowing and Tracking Return System created for a WCC SysArch project.',
+    tech: ['Canva'],
+    image: userManualIMG,
+    link: 'https://canva.link/250flstmfeqmzye',
   },
 ]
 
@@ -257,14 +259,18 @@ function Sidebar({ menuOpen, setMenuOpen }) {
       <button
         type="button"
         className="mobile-menu-button"
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen((prev) => !prev)}
         aria-label="Toggle menu"
       >
         {menuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
-        <a href="#home" className="sidebar-logo">
+        <a
+          href="#home"
+          className="sidebar-logo"
+          onClick={() => setMenuOpen(false)}
+        >
           Jenson Rucio<span>.</span>
         </a>
 
@@ -351,7 +357,7 @@ function AIContact() {
     }
 
     if (q.includes('project') || q.includes('work')) {
-      return 'Featured projects include Study Buddy and Barangay Online Services.'
+      return 'Featured projects include Study Buddy, Barangay Online Services, and WCC - User Manual.'
     }
 
     if (q.includes('school') || q.includes('education')) {
@@ -450,17 +456,51 @@ function AIContact() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedCert, setSelectedCert] = useState(null)
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [activeProjectIndex, setActiveProjectIndex] = useState(
+    Math.min(1, Math.max(0, projects.length - 1))
+  )
+  const [showAllProjects, setShowAllProjects] = useState(false)
+  const [isCompactScreen, setIsCompactScreen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  )
+
+  useEffect(() => {
+    const handleResize = () => {
+      const compact = window.innerWidth < 1024
+      setIsCompactScreen(compact)
+      setActiveProjectIndex((prev) =>
+        Math.min(prev, Math.max(0, projects.length - 1))
+      )
+    }
+
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedCert(null)
+        setSelectedProject(null)
         setMenuOpen(false)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  const openCertificate = (cert) => {
+    setSelectedProject(null)
+    setSelectedCert(cert)
+  }
+
+  const openProject = (project) => {
+    if (!project.image) return
+    setSelectedCert(null)
+    setSelectedProject(project)
+  }
 
   const handleAvatarMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -699,7 +739,7 @@ function App() {
                 <button
                   type="button"
                   className="certificate-trigger"
-                  onClick={() => setSelectedCert(cert)}
+                  onClick={() => openCertificate(cert)}
                   aria-label={`View ${cert.title} certificate`}
                 >
                   <img
@@ -745,64 +785,198 @@ function App() {
 
         {/* PROJECTS */}
         <section id="work" className="content-section">
-          <SectionHeading
-            number="05"
-            label="SELECTED PROJECTS"
-            title="Things I've built."
-          />
+          <div className="archive-header-row">
+            <SectionHeading
+              number="05"
+              label="PROJECTS ARCHIVE"
+              title="Things I've built."
+            />
 
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                <div className="project-card-top">
-                  <span>{project.number} / PROJECT</span>
-
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title}`}
-                  >
-                    <ArrowUpRight size={19} />
-                  </a>
-                </div>
-
-                {project.image && (
-                  <div className="project-showcase-box">
-                    <div className="project-device-frame">
-                      <img
-                        src={project.image}
-                        alt={`${project.title} project preview`}
-                        className="project-device-screen"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <span className="project-category">
-                  {project.category}
-                </span>
-
-                <h3>{project.title}</h3>
-
-                <p>{project.description}</p>
-
-                <div className="project-tags">
-                  {project.tech.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
+            <button
+              type="button"
+              className="all-projects-link"
+              onClick={() => setShowAllProjects((prev) => !prev)}
+            >
+              {showAllProjects ? 'FANNED VIEW' : 'ALL PROJECTS'} <ArrowUpRight size={14} />
+            </button>
           </div>
+
+          {showAllProjects ? (
+            <div className="projects-grid">
+              {projects.map((project, index) => (
+                <article
+                  className={`project-card ${project.image ? 'project-card-clickable' : ''}`}
+                  key={project.id ?? `${project.number}-${index}`}
+                  onClick={() => openProject(project)}
+                >
+                  <div className="project-card-top">
+                    <span>{project.number} / PROJECT</span>
+
+                    {!isCompactScreen && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title} link`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ArrowUpRight size={19} />
+                      </a>
+                    )}
+                  </div>
+
+                  {project.image && (
+                    <div className="project-showcase-box">
+                      <div className="project-device-frame">
+                        <img
+                          src={project.image}
+                          alt={`${project.title} project preview`}
+                          className="project-device-screen"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <span className="project-category">
+                    {project.category}
+                  </span>
+
+                  <h3>{project.title}</h3>
+
+                  <p>{project.description}</p>
+
+                  <div className="project-tags">
+                    {project.tech.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+
+                  {isCompactScreen && (
+                    <div className="fanned-card-actions">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fanned-action-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Open Link <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="fanned-projects-stage">
+              {projects.map((project, index) => {
+                const offset = index - activeProjectIndex
+                const absOffset = Math.abs(offset)
+                const isActive = isCompactScreen ? true : offset === 0
+                const isHidden = isCompactScreen ? false : absOffset > 1
+
+                const cardStyle = isCompactScreen
+                  ? {
+                    transform: 'none',
+                    zIndex: 1,
+                    opacity: 1,
+                    pointerEvents: 'auto',
+                    position: 'relative',
+                  }
+                  : {
+                    transform: `translateX(${offset * 52}px) translateY(${Math.min(absOffset, 2) * 12}px) rotate(${offset * 5}deg) scale(${Math.max(0.86, 1 - Math.min(absOffset, 2) * 0.06)})`,
+                    zIndex: 10 - absOffset,
+                    opacity: isHidden ? 0 : isActive ? 1 : 0.72,
+                    pointerEvents: isHidden ? 'none' : 'auto',
+                    position: isHidden ? 'absolute' : 'relative',
+                  }
+
+                return (
+                  <article
+                    key={project.id ?? `${project.number}-${index}`}
+                    className={`fanned-project-card ${isActive ? 'is-active' : 'is-side'}`}
+                    style={cardStyle}
+                    onClick={() => {
+                      if (!isCompactScreen && !isActive) {
+                        setActiveProjectIndex(index)
+                      } else {
+                        openProject(project)
+                      }
+                    }}
+                  >
+                    <div className="fanned-card-badges">
+                      <span className="fanned-pill-light">
+                        {project.number} · {project.badge || project.category}
+                      </span>
+                    </div>
+
+                    {isCompactScreen && project.image && (
+                      <div className="project-showcase-box">
+                        <div className="project-device-frame">
+                          <img
+                            src={project.image}
+                            alt={`${project.title} project preview`}
+                            className="project-device-screen"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="fanned-card-head">
+                      {!isCompactScreen && (
+                        project.image ? (
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            className="fanned-project-icon"
+                          />
+                        ) : (
+                          <div className="fanned-project-icon-fallback">
+                            <Code2 size={22} />
+                          </div>
+                        )
+                      )}
+
+                      <div className="fanned-card-title-group">
+                        <h3 className="fanned-project-title">{project.title}</h3>
+                        <span className="fanned-card-sub">{project.category}</span>
+                      </div>
+                    </div>
+
+                    <p className="fanned-card-desc">{project.description}</p>
+
+                    <div className="fanned-card-tech">
+                      {project.tech.map((tech) => (
+                        <span key={tech} className="fanned-tech-pill">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="fanned-card-actions">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fanned-action-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Open Link <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
         </section>
 
         {/* TECH STACK */}
         <section id="stack" className="content-section">
           <SectionHeading
             number="06"
-            label="TOOLS OF THE TRADE"
-            title="My tech stack."
+            label="TOOLS & TECHNOLOGIES"
+            title="Tech stack."
           />
 
           <div className="stack-categories">
@@ -832,14 +1006,19 @@ function App() {
         {/* FOOTER */}
         <footer className="main-footer">
           <span>© {new Date().getFullYear()} Jenson Rucio</span>
-          <span>DESIGNED & BUILT WITH REACT</span>
-          <a href="#home">BACK TO TOP ↑</a>
+          <span>Built with React</span>
         </footer>
       </main>
 
+      <AIContact />
+
+      {/* CERTIFICATE MODAL (PICTURE ONLY) */}
       {selectedCert && (
         <div
           className="cert-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Certificate preview"
           onClick={() => setSelectedCert(null)}
         >
           <div
@@ -852,19 +1031,48 @@ function App() {
               onClick={() => setSelectedCert(null)}
               aria-label="Close certificate preview"
             >
-              ✕
+              <X size={18} />
             </button>
+
             <img
               src={selectedCert.image}
-              alt={`${selectedCert.title} Certificate`}
+              alt="Certificate"
               className="cert-modal-image"
             />
-            <p>{selectedCert.title}</p>
           </div>
         </div>
       )}
 
-      <AIContact />
+      {/* PROJECT ARCHIVE MODAL (PICTURE ONLY) */}
+      {selectedProject && selectedProject.image && (
+        <div
+          className="cert-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project preview"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="cert-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="cert-modal-close"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project preview"
+            >
+              <X size={18} />
+            </button>
+
+            <img
+              src={selectedProject.image}
+              alt="Project preview"
+              className="cert-modal-image"
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
